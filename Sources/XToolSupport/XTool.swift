@@ -21,6 +21,8 @@ private struct XToolCommand: AsyncParsableCommand {
         version: "xtool \(XTool.version)",
         subcommands: [
             EmulateToolCommand.self,
+            // deprecated
+            SDKCommand.self,
         ],
         groupedSubcommands: [
             CommandGroup(
@@ -28,8 +30,7 @@ private struct XToolCommand: AsyncParsableCommand {
                 subcommands: [
                     SetupCommand.self,
                     AuthCommand.self,
-                    SDKCommand.self,
-                    MetalToolchainCommand.self,
+                    ComponentCommand.self,
                 ]
             ),
             CommandGroup(
